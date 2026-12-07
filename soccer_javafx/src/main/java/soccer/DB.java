@@ -9,8 +9,8 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.Properties;
 
-import soccer.model.League;
-
+import soccer.model.Cashier;
+import soccer.model.Cashier;
 public class DB {
 	private Connection conn = null;
 	private static DB db = new DB();
@@ -39,105 +39,76 @@ public class DB {
 		}
 	}
 
-	/** Returns an array list of the leagues in the database. */
-	public static ArrayList<League> loadLeagues() {
-		ArrayList<League> list = new ArrayList<>();
-		String queryString = " select league.league_id, league_name, count(team.league_id)  as teams_count " +
-				" from league  " +
-				" left join team on league.league_id = team.league_id " +
-				" group by league.league_id, league_name " +
-				" order by league_name ";
+		public static ArrayList<Cashier> loadCashiers() {
+		ArrayList<Cashier> list = new ArrayList<>();
+		String query = "select cashier_id, name, is_minor, max_weekly_hours from cashier order by name";
 
-		try (
-				PreparedStatement queryStmt = db.conn.prepareStatement(queryString);
-				ResultSet rs = queryStmt.executeQuery();) {
-
+		try (PreparedStatement stmt = db.conn.prepareStatement(query);
+				ResultSet rs = stmt.executeQuery()) {
 			while (rs.next()) {
-				int leagueId = rs.getInt("league_id");
-				String leagueName = rs.getString("league_name");
-
-				boolean hasTeams = false;
-				if (rs.getInt("teams_count") > 0) {
-					hasTeams = true;
-				}
-
-				League league = new League(leagueId, leagueName, hasTeams);
-
-				list.add(league);
+				list.add(new Cashier(rs.getInt("cashier_id"), rs.getString("name"),
+						rs.getBoolean("is_minor"), rs.getDouble("max_weekly_hours")));
 			}
-
 		} catch (Exception ex) {
 			System.err.println(ex);
 			ex.printStackTrace(System.err);
 		}
-
 		return list;
 	}
 
-	/** Loads a single league given an id. */
-	public static League loadLeague(int leagueId) {
-		String queryString = " select league.league_id, league_name " +
-				" from league  " +
-				" where league_id = ? ";
+	public static Cashier loadCashier(int cashierId) {
+		String query = "select cashier_id, name, is_minor, max_weekly_hours from cashier where cashier_id = ?";
 
-		try (
-				PreparedStatement queryStmt = db.conn.prepareStatement(queryString)) {
-			queryStmt.setInt(1, leagueId);
-
-			try (ResultSet rs = queryStmt.executeQuery()) {
-
+		try (PreparedStatement stmt = db.conn.prepareStatement(query)) {
+			stmt.setInt(1, cashierId);
+			try (ResultSet rs = stmt.executeQuery()) {
 				if (rs.next()) {
-					String leagueName = rs.getString("league_name");
-
-					return new League(leagueId, leagueName, false);
+					return new Cashier(cashierId, rs.getString("name"),
+							rs.getBoolean("is_minor"), rs.getDouble("max_weekly_hours"));
 				}
 			}
 		} catch (Exception ex) {
 			System.err.println(ex);
 			ex.printStackTrace(System.err);
 		}
-
 		return null;
 	}
 
-	/** Adds a new league to the database. */
-	public static void insertLeague(String leagueName) {
-		String query = "insert into league(league_name) values (?)";
+	public static void insertCashier(String name, boolean isMinor, double maxWeeklyHours) {
+		String query = "insert into cashier(name, is_minor, max_weekly_hours) values (?, ?, ?)";
 
-		try (PreparedStatement insertStmt = db.conn.prepareStatement(query)) {
-
-			insertStmt.setString(1, leagueName);
-			insertStmt.executeUpdate();
+		try (PreparedStatement stmt = db.conn.prepareStatement(query)) {
+			stmt.setString(1, name);
+			stmt.setBoolean(2, isMinor);
+			stmt.setDouble(3, maxWeeklyHours);
+			stmt.executeUpdate();
 		} catch (Exception ex) {
 			System.err.println(ex);
 			ex.printStackTrace(System.err);
 		}
 	}
 
-	/** Updates the name of a league in the database. */
-	public static void updateLeague(League league) {
-		String query = "update league set league_name = ? where league_id = ?";
+	public static void updateCashier(Cashier c) {
+		String query = "update cashier set name = ?, is_minor = ?, max_weekly_hours = ? where cashier_id = ?";
 
-		try (PreparedStatement updateStmt = db.conn.prepareStatement(query)) {
-
-			updateStmt.setString(1, league.getLeagueName());
-			updateStmt.setInt(2, league.getLeagueId());
-
-			updateStmt.executeUpdate();
+		try (PreparedStatement stmt = db.conn.prepareStatement(query)) {
+			stmt.setString(1, c.getName());
+			stmt.setBoolean(2, c.isMinor());
+			stmt.setDouble(3, c.getMaxWeeklyHours());
+			stmt.setInt(4, c.getCashierId());
+			stmt.executeUpdate();
 		} catch (Exception ex) {
 			System.err.println(ex);
 			ex.printStackTrace(System.err);
 		}
 	}
 
-	/** Deletes the given league from the database. */
-	public static void deleteLeague(int leagueId) {
-		String query = "delete from league where league_id = ?";
+	public static void deleteCashier(int cashierId) {
+		String query = "delete from cashier where cashier_id = ?";
 
-		try (PreparedStatement updateStmt = db.conn.prepareStatement(query)) {
-
-			updateStmt.setInt(1, leagueId);
-			updateStmt.executeUpdate();
+		try (PreparedStatement stmt = db.conn.prepareStatement(query)) {
+			stmt.setInt(1, cashierId);
+			stmt.executeUpdate();
 		} catch (Exception ex) {
 			System.err.println(ex);
 			ex.printStackTrace(System.err);

@@ -10,7 +10,8 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
-import soccer.pages.LeaguePages;
+import soccer.pages.Cashier;
+import soccer.pages.CashierPages;
 
 public class MainFrame extends Application {
     public static final Font PAGE_HEADING_FONT = new Font("Arial Bold", 28);
@@ -21,40 +22,36 @@ public class MainFrame extends Application {
         launch(args);
     }
 
-    public void start(Stage primaryStage)  {
+    public void start(Stage primaryStage) {
         loadMenu(primaryStage);
-}
-    public static void loadMenu (Stage stage) {        
-        Button btLeagues = new Button("Manage Leagues");
-        Button btCoaches = new Button("Manage Coaches");
+    }
 
-        btLeagues.setOnAction(e-> LeaguePages.showLeagueListPage(stage));
+    public static void loadMenu(Stage stage) {
+        Button btCashiers = new Button("Manage Cashiers");
+        Button btSchedule = new Button("Generate Schedule");   // later
+        Button btImport = new Button("Import CSV");            // later
+
+        btCashiers.setOnAction(e -> CashierPages.showCashierListPage(stage));
 
         GridPane gp = new GridPane();
         gp.setAlignment(Pos.TOP_CENTER);
-        gp.add(btLeagues, 0, 1);
-        gp.add(btCoaches, 1, 1);
+        gp.add(btCashiers, 0, 1);
+        gp.add(btSchedule, 1, 1);
+        gp.add(btImport, 2, 1);
         gp.setHgap(10);
         gp.setVgap(10);
 
-        Label pageTitle = new Label("Main menu");
+        Label pageTitle = new Label("Cashier Scheduling Manager");
         pageTitle.setFont(MainFrame.PAGE_HEADING_FONT);
-        pageTitle.setPadding(new Insets(0,0,30,0));
-        
+        pageTitle.setPadding(new Insets(0, 0, 30, 0));
+
         VBox vb = new VBox();
         vb.setAlignment(Pos.TOP_CENTER);
         vb.getChildren().addAll(pageTitle, gp);
 
-        Scene scene = new Scene(vb);
-
-        stage.setScene(scene);
-        stage.setTitle("Recreation Soccer League");
+        stage.setScene(new Scene(vb));
+        stage.setTitle("Cashier Scheduling Manager");
         stage.setWidth(800);
         stage.setHeight(600);
         stage.show();
     }
-
-
-
-
-}
