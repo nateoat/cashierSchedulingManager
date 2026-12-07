@@ -121,6 +121,8 @@ public class CashierPages {
         Label lblHours = new Label("Max Weekly Hours");
         lblHours.setFont(MainFrame.TABLE_HEADING_FONT);
 
+
+        //Add Google Sheet to Doc
         GridPane gp = new GridPane();
         gp.setAlignment(Pos.TOP_CENTER);
         gp.setHgap(20);
