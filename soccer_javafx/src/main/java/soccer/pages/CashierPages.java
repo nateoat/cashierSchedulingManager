@@ -2,11 +2,13 @@ package soccer.pages;
 
 import java.util.ArrayList;
 
+import static javafx.application.Application.launch;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
@@ -83,6 +85,26 @@ public class CashierPages {
         stage.show();
     }
 
+    public void start(Stage primaryStage) {
+        String formUrl = "https://forms.gle/sDSGPW92vwQsfHBEA";
+
+        Hyperlink formLink = new Hyperlink("Fill out your availability");
+
+        VBox root = new VBox(formLink);
+        root.setAlignment(Pos.CENTER);
+        
+        Scene scene = new Scene(root, 350, 200);
+        primaryStage.setTitle("Google Form Link Example");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+
+        
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+
     /** Used for both Add (cashierId = -1) and Modify. */
     public static void showCashierForm(Stage stage, int cashierId) {
         boolean isNew = (cashierId == -1);
@@ -151,5 +173,9 @@ public class CashierPages {
 
         stage.setScene(new Scene(vb));
         stage.show();
+    }
+
+    private Object getHostServices() {
+        throw new UnsupportedOperationException("Not supported yet.");
     }
 }
