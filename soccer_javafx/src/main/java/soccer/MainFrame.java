@@ -10,7 +10,6 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
-import soccer.pages.Cashier;
 import soccer.pages.CashierPages;
 
 public class MainFrame extends Application {
@@ -55,3 +54,4 @@ public class MainFrame extends Application {
         stage.setHeight(600);
         stage.show();
     }
+}
