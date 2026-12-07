@@ -10,7 +10,11 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
+<<<<<<< HEAD
 import soccer.pages.CashierPages;
+=======
+import soccer.pages.LeaguePages;
+>>>>>>> 7777a54503108aac1c82d60d0c6813af423391f5
 
 public class MainFrame extends Application {
     public static final Font PAGE_HEADING_FONT = new Font("Arial Bold", 28);
@@ -21,6 +25,7 @@ public class MainFrame extends Application {
         launch(args);
     }
 
+<<<<<<< HEAD
     public void start(Stage primaryStage) {
         loadMenu(primaryStage);
     }
@@ -44,14 +49,50 @@ public class MainFrame extends Application {
         pageTitle.setFont(MainFrame.PAGE_HEADING_FONT);
         pageTitle.setPadding(new Insets(0, 0, 30, 0));
 
+=======
+    public void start(Stage primaryStage)  {
+        loadMenu(primaryStage);
+}
+    public static void loadMenu (Stage stage) {        
+        Button btLeagues = new Button("Manage Leagues");
+        Button btCoaches = new Button("Manage Coaches");
+
+        btLeagues.setOnAction(e-> LeaguePages.showLeagueListPage(stage));
+
+        GridPane gp = new GridPane();
+        gp.setAlignment(Pos.TOP_CENTER);
+        gp.add(btLeagues, 0, 1);
+        gp.add(btCoaches, 1, 1);
+        gp.setHgap(10);
+        gp.setVgap(10);
+
+        Label pageTitle = new Label("Main menu");
+        pageTitle.setFont(MainFrame.PAGE_HEADING_FONT);
+        pageTitle.setPadding(new Insets(0,0,30,0));
+        
+>>>>>>> 7777a54503108aac1c82d60d0c6813af423391f5
         VBox vb = new VBox();
         vb.setAlignment(Pos.TOP_CENTER);
         vb.getChildren().addAll(pageTitle, gp);
 
+<<<<<<< HEAD
         stage.setScene(new Scene(vb));
         stage.setTitle("Cashier Scheduling Manager");
+=======
+        Scene scene = new Scene(vb);
+
+        stage.setScene(scene);
+        stage.setTitle("Recreation Soccer League");
+>>>>>>> 7777a54503108aac1c82d60d0c6813af423391f5
         stage.setWidth(800);
         stage.setHeight(600);
         stage.show();
     }
+<<<<<<< HEAD
+=======
+
+
+
+
+>>>>>>> 7777a54503108aac1c82d60d0c6813af423391f5
 }
