@@ -10,6 +10,8 @@ import java.util.ArrayList;
 import java.util.Properties;
 
 import soccer.model.Cashier;
+
+///database of all the people
 public class DB {
 	private Connection conn = null;
 	private static DB db = new DB();
