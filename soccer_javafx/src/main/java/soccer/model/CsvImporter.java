@@ -24,7 +24,7 @@ public class CsvImporter {
         }
     }
 
-    /** Import straight from a Google Sheet's CSV export link. Returns {imported, skipped}. */
+    // Import  from a Google Sheet's CSV export link. 
     public static int[] importFromUrl(String url) throws Exception {
         HttpClient client = HttpClient.newBuilder()
                 .followRedirects(HttpClient.Redirect.ALWAYS)
