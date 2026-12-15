@@ -1,4 +1,4 @@
-package soccer;
+package soccer.model;
 
 import java.io.FileInputStream;
 import java.io.InputStream;
@@ -11,7 +11,6 @@ import java.util.Properties;
 
 import soccer.model.Cashier;
 
-///database of all the people
 public class DB {
 	private Connection conn = null;
 	private static DB db = new DB();
@@ -19,8 +18,6 @@ public class DB {
 	private DB() {
 		try (InputStream input = new FileInputStream("config.properties")) {
 			Properties prop = new Properties();
-
-			// load a properties file
 			prop.load(input);
 
 			Properties connectionProps = new Properties();
@@ -40,7 +37,7 @@ public class DB {
 		}
 	}
 
-		public static ArrayList<Cashier> loadCashiers() {
+	public static ArrayList<Cashier> loadCashiers() {
 		ArrayList<Cashier> list = new ArrayList<>();
 		String query = "select cashier_id, name, is_minor, max_weekly_hours from cashier order by name";
 
@@ -73,6 +70,24 @@ public class DB {
 			ex.printStackTrace(System.err);
 		}
 		return null;
+	}
+
+	/** True if a cashier with this name is already in the table. */
+	public static boolean cashierExists(String name) {
+		String query = "select count(*) from cashier where name = ?";
+
+		try (PreparedStatement stmt = db.conn.prepareStatement(query)) {
+			stmt.setString(1, name);
+			try (ResultSet rs = stmt.executeQuery()) {
+				if (rs.next()) {
+					return rs.getInt(1) > 0;
+				}
+			}
+		} catch (Exception ex) {
+			System.err.println(ex);
+			ex.printStackTrace(System.err);
+		}
+		return false;
 	}
 
 	public static void insertCashier(String name, boolean isMinor, double maxWeeklyHours) {
@@ -115,5 +130,4 @@ public class DB {
 			ex.printStackTrace(System.err);
 		}
 	}
-
 }
