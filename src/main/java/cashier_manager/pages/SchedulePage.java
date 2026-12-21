@@ -11,6 +11,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+
+import cashier_manager.MainFrame;
+import cashier_manager.model.Cashier;
+import cashier_manager.model.DB;
+import cashier_manager.model.ExcelExporter;
+import cashier_manager.model.Schedule;
+import cashier_manager.model.Scheduler;
+import cashier_manager.model.ShiftSlot;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -29,13 +37,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-import cashier_manager.MainFrame;
-import cashier_manager.model.Cashier;
-import cashier_manager.model.DB;
-import cashier_manager.model.ExcelExporter;
-import cashier_manager.model.Schedule;
-import cashier_manager.model.Scheduler;
-import cashier_manager.model.ShiftSlot;
 
 /** The Manager View: weekly grid, alerts panel, and the buttons from the IA. */
 public class SchedulePage {
