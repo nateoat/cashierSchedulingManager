@@ -1,4 +1,5 @@
-package soccer.model
+package cashier_manager.model;
+
 
 import java.util.ArrayList;
 import java.util.HashMap;

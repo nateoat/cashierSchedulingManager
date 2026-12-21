@@ -1,4 +1,5 @@
-package soccer.model;
+package cashier_manager.model;
+
 
 import java.io.File;
 import java.io.PrintWriter;

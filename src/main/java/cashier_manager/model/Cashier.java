@@ -1,4 +1,4 @@
-package soccer.model;
+package cashier_manager.model;
 
 public class Cashier {
     private int cashierId;

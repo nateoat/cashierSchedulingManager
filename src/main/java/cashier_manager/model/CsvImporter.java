@@ -1,4 +1,4 @@
-package soccer.model;
+package cashier_manager.model;
 
 import java.io.BufferedReader;
 import java.io.File;
