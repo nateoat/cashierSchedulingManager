@@ -1,9 +1,9 @@
 package cashier_manager.model;
 
-
 import java.time.LocalTime;
 import java.util.List;
 
+/** The six fixed shift types from the IA. Paid hours = length minus 0.5 hour lunch. */
 public class ShiftSlot {
     public final int slotId;
     public final String label;
@@ -32,6 +32,7 @@ public class ShiftSlot {
         return null;
     }
 
+    /** Case/space-insensitive lookup, e.g. " 3PM-9pm " finds "3pm-9pm". Null if not valid. */
     public static ShiftSlot byLabel(String label) {
         if (label == null) return null;
         String x = label.replace(" ", "").toLowerCase();

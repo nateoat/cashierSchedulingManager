@@ -34,6 +34,9 @@ public class Cashier {
     public double getHourlyWage() { return hourlyWage; }
     public void setHourlyWage(double w) { this.hourlyWage = w; }
 
+    @Override public boolean equals(Object o) {
+        return o instanceof Cashier c && c.cashierId == cashierId;
+    }
     @Override public int hashCode() { return Integer.hashCode(cashierId); }
     @Override public String toString() { return name; }
 }

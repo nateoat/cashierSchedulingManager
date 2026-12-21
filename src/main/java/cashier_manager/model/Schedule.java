@@ -1,13 +1,9 @@
 package cashier_manager.model;
 
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import soccer.model.Cashier;
-import soccer.model.ShiftSlot;
 
 /** One week of shifts: 7 days x 6 slots, each holding a list of assigned cashiers. */
 public class Schedule {
