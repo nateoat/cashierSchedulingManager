@@ -4,15 +4,14 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.math.BigDecimal;
 import java.util.List;
+
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.DataFormat;
 import org.apache.poi.ss.usermodel.Font;
 import org.apache.poi.ss.usermodel.Row;
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
-
-/** Writes the finalized schedule + paid hours + pay to a real .xlsx file (Apache POI). */
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 public class ExcelExporter {
 
     public static void exportSchedule(File file, Schedule sched, List<Cashier> cashiers) throws Exception {
@@ -43,7 +42,7 @@ public class ExcelExporter {
             int r = 1;
             for (Cashier c : cashiers) {
                 double paid = sched.paidHours(c);
-                if (paid == 0) continue;               // only cashiers who work this week
+                if (paid == 0) continue;              
 
                 Row row = sheet.createRow(r++);
                 row.createCell(0).setCellValue(c.getName());
