@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** The scheduling algorithm, alerts, and pay calculation from the IA. */
 public class Scheduler {
     public static double MAX_SHIFT_HOURS = 9;      // changeable for testing (criterion 6d)
     public static final double LUNCH_HOURS = 0.5;
@@ -22,12 +21,6 @@ public class Scheduler {
         return set != null && set.contains(availKey(day, slot.label));
     }
 
-    /**
-     * canAssign from the IA. Returns null if the cashier CAN work the shift,
-     * otherwise a message saying which rule is broken.
-     * enforceMax = true for the algorithm (stop at 4), false for manual Add
-     * (manual overstaffing is allowed but shows up in the Alerts panel).
-     */
     public static String canAssign(Cashier c, String day, ShiftSlot slot, Schedule sched,
                                    Map<Integer, Set<String>> avail, boolean enforceMax) {
         if (!isAvailable(avail, c, day, slot))
@@ -47,7 +40,6 @@ public class Scheduler {
         String day; ShiftSlot slot; int available;
     }
 
-    /** generateSchedule from the IA. Fills the schedule and returns the alerts. */
     public static List<String> generate(List<Cashier> cashiers, Map<Integer, Set<String>> avail, Schedule sched) {
         sched.clear();
 
@@ -60,7 +52,6 @@ public class Scheduler {
                 shifts.add(sh);
             }
         }
-        // hardest-to-fill shifts first (stable sort keeps day order for ties)
         shifts.sort((a, b) -> Integer.compare(a.available, b.available));
 
         for (Shift sh : shifts) {
@@ -79,7 +70,6 @@ public class Scheduler {
         return alerts(sched);
     }
 
-    /** Understaffed / overstaffed shifts (checks all 42 shifts, including empty ones). */
     public static List<String> alerts(Schedule sched) {
         List<String> out = new ArrayList<>();
         for (String d : Schedule.DAYS) {

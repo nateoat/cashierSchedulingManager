@@ -32,7 +32,6 @@ public class ShiftSlot {
         return null;
     }
 
-    /** Case/space-insensitive lookup, e.g. " 3PM-9pm " finds "3pm-9pm". Null if not valid. */
     public static ShiftSlot byLabel(String label) {
         if (label == null) return null;
         String x = label.replace(" ", "").toLowerCase();

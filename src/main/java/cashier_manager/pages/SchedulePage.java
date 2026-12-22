@@ -38,7 +38,6 @@ import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
-/** The Manager View: weekly grid, alerts panel, and the buttons from the IA. */
 public class SchedulePage {
     private final Stage stage;
     private final Schedule schedule = new Schedule();
@@ -135,7 +134,6 @@ public class SchedulePage {
         loadWeek(LocalDate.now());
     }
 
-    // ---------------------------------------------------------------- loading
 
     private void loadWeek(LocalDate any) {
         weekStart = any.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
@@ -163,8 +161,6 @@ public class SchedulePage {
     private void info(String msg) { new Alert(Alert.AlertType.INFORMATION, msg).showAndWait(); }
 
     private void warn(String msg) { new Alert(Alert.AlertType.WARNING, msg).showAndWait(); }
-
-    // ---------------------------------------------------------------- drawing
 
     private void refresh() {
         grid.getChildren().clear();

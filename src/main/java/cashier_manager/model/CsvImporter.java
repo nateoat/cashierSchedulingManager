@@ -19,14 +19,8 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * Imports the Google Form responses. Columns are found by keyword so it works with
- * the IA sample CSV (Age Group + Max Weekly Hours) and with the real form
- * (Email, Full Name, Phone, Age, [Sunday] ... [Saturday]).
- */
-public class CsvImporter {
 
-    /** One valid row from the CSV. */
+public class CsvImporter {
     public static class Row {
         public String name, email, phone;
         public boolean isMinor;
@@ -42,14 +36,12 @@ public class CsvImporter {
     private static final Pattern DAY_PATTERN =
         Pattern.compile("\\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*\\b", Pattern.CASE_INSENSITIVE);
 
-    /** Import from a CSV file on disk. Returns {imported, skipped}. */
     public static int[] importCashiers(File file) throws IOException {
         try (BufferedReader reader = Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8)) {
             return save(parse(reader));
         }
     }
 
-    /** Import from a Google Sheet's CSV export link. */
     public static int[] importFromUrl(String url) throws Exception {
         HttpClient client = HttpClient.newBuilder()
                 .followRedirects(HttpClient.Redirect.ALWAYS).build();

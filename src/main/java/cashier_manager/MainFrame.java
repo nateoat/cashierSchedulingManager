@@ -24,7 +24,6 @@ public class MainFrame extends Application {
     public static final Font TABLE_HEADING_FONT = new Font("Arial Bold", 18);
     public static final Font TABLE_BODY_FONT = new Font("Arial", 16);
 
-    // Your Google Form response sheet, as a CSV download link (sheet must be shared "Anyone with the link").
     public static final String SHEET_CSV_URL =
         "https://docs.google.com/spreadsheets/d/18uzBrtpUvvJPgNdBrqYvR4elio5wUAzSSH6z5zdhIi0/export?format=csv";
 

@@ -20,19 +20,45 @@ public class Cashier {
         this.hourlyWage = hourlyWage;
     }
 
-    public int getCashierId() { return cashierId; }
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
-    public String getPhone() { return phone; }
-    public void setPhone(String phone) { this.phone = phone; }
-    public boolean isMinor() { return isMinor; }
-    public void setMinor(boolean isMinor) { this.isMinor = isMinor; }
-    public double getMaxWeeklyHours() { return maxWeeklyHours; }
-    public void setMaxWeeklyHours(double h) { this.maxWeeklyHours = h; }
-    public double getHourlyWage() { return hourlyWage; }
-    public void setHourlyWage(double w) { this.hourlyWage = w; }
+    public int getCashierId() { 
+        return cashierId; 
+    }
+    public String getName() { 
+        return name; 
+    }
+    public void setName(String name) { 
+        this.name = name; 
+    }
+    public String getEmail() { 
+        return email; 
+    }
+    public void setEmail(String email) { 
+        this.email = email; 
+    }
+    public String getPhone() { 
+        return phone; 
+    }
+    public void setPhone(String phone) { 
+        this.phone = phone; 
+    }
+    public boolean isMinor() { 
+        return isMinor; 
+    }
+    public void setMinor(boolean isMinor) { 
+        this.isMinor = isMinor; 
+    }
+    public double getMaxWeeklyHours() { 
+        return maxWeeklyHours; 
+    }
+    public void setMaxWeeklyHours(double h) { 
+        this.maxWeeklyHours = h; 
+    }
+    public double getHourlyWage() { 
+        return hourlyWage; 
+    }
+    public void setHourlyWage(double w) { 
+        this.hourlyWage = w; 
+    }
 
     @Override public boolean equals(Object o) {
         return o instanceof Cashier c && c.cashierId == cashierId;
